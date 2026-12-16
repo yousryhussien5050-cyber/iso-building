@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8" />
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>المبنى</title>
 <meta name="theme-color" content="#f4f5f7" />
@@ -45,20 +44,39 @@
 
   <aside class="panels">
 
-    <section class="card">
+    <!-- ======== شغل حقيقي ======== -->
+    <section class="card card-real" id="realCard">
+      <div class="card-head">
+        <h2>شغل حقيقي — <span id="realTitle">طلبات العملاء</span></h2>
+        <span class="badge-live" id="realBadge"><i></i>حي</span>
+      </div>
+
+      <div class="real-stats" id="realStats"></div>
+      <div class="real-channels" id="realChannels"></div>
+      <ul class="real-list" id="realList"></ul>
+      <div class="data-error" id="realError" hidden></div>
+
+      <div class="real-foot">
+        <span id="realFoot">بيتحدّث…</span>
+        <button class="btn-mini" id="realRetry">تحديث</button>
+      </div>
+    </section>
+
+    <!-- ======== محاكاة ======== -->
+    <section class="card card-sim">
       <div class="card-head">
         <h2>التوظيف التلقائي</h2>
-        <span class="badge-soft">AI</span>
+        <span class="badge-sim">محاكاة</span>
       </div>
       <ul class="hire-list" id="hiringList"></ul>
       <div class="progress"><i id="hireProgress" style="width:0%"></i></div>
       <p class="muted" id="hireNow">—</p>
     </section>
 
-    <section class="card">
+    <section class="card card-sim">
       <div class="card-head">
-        <h2>لوحة اللايف</h2>
-        <span class="badge-live"><i></i>بيتحدّث</span>
+        <h2>لوحة المحاكاة</h2>
+        <span class="badge-sim">محاكاة</span>
       </div>
       <div class="stats">
         <div class="stat"><b id="statStaff">0</b><span>وكيل شغال</span></div>
@@ -69,16 +87,19 @@
       <div class="bars" id="deptBars"></div>
     </section>
 
-    <section class="card">
+    <section class="card card-sim">
       <div class="card-head">
         <h2>شجرة التنظيم</h2>
-        <span class="badge-soft">مين تابع لمين</span>
+        <span class="badge-sim">محاكاة</span>
       </div>
       <div class="org" id="orgChart"></div>
     </section>
 
-    <section class="card">
-      <div class="card-head"><h2>سجل النشاط</h2></div>
+    <section class="card card-sim">
+      <div class="card-head">
+        <h2>سجل المحاكاة</h2>
+        <span class="badge-sim">محاكاة</span>
+      </div>
       <ul class="log-list" id="logList"></ul>
     </section>
 
@@ -88,6 +109,11 @@
     <canvas id="scene"></canvas>
 
     <div class="deck-labels" id="deckLabels"></div>
+
+    <button class="live-chip" id="liveChip" hidden>
+      <span class="chip-dot"></span>
+      <span id="liveChipText">—</span>
+    </button>
 
     <div class="stage-hint">اسحب لتدوير المبنى · دوس على أي دور تدخله</div>
 
@@ -102,6 +128,7 @@
       <div class="phone-top">
         <span>طلبات موافقة</span>
         <span class="phone-badge" id="phoneCount">0</span>
+        <span class="phone-sim">محاكاة</span>
       </div>
       <div class="phone-body" id="phoneBody"></div>
     </div>
@@ -115,6 +142,7 @@
 </main>
 
 <script src="config.js"></script>
+<script src="data.js"></script>
 <script src="iso.js"></script>
 <script src="app.js"></script>
 </body>

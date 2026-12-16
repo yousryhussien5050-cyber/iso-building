@@ -22,6 +22,9 @@
     version: 0
   };
 
+  // بيانات حقيقية من الشيت (منفصلة تمامًا عن المحاكاة)
+  state.real = { status: "idle", items: [], error: "", fetchedAt: null, url: "" };
+
   CFG.departments.forEach(function (d) {
     state.departments[d.id] = { id: d.id, label: d.label, code: d.code, accent: d.accent, staff: 0, hired: false, tasks: 0 };
   });
@@ -360,6 +363,16 @@
     toast: document.getElementById("toast"),
     toastBody: document.getElementById("toastBody"),
     deptBars: document.getElementById("deptBars"),
+    realTitle: document.getElementById("realTitle"),
+    realStats: document.getElementById("realStats"),
+    realChannels: document.getElementById("realChannels"),
+    realList: document.getElementById("realList"),
+    realError: document.getElementById("realError"),
+    realFoot: document.getElementById("realFoot"),
+    realRetry: document.getElementById("realRetry"),
+    realBadge: document.getElementById("realBadge"),
+    liveChip: document.getElementById("liveChip"),
+    liveChipText: document.getElementById("liveChipText"),
     speedBtn: document.getElementById("speedBtn"),
     rotateBtn: document.getElementById("rotateBtn"),
     resetBtn: document.getElementById("resetBtn")
@@ -374,6 +387,120 @@
     if (chip) { chip.title = CFG.brand.note; }
     if (el.brandNote) { el.brandNote.textContent = CFG.brand.note; }
     document.title = CFG.brand.name + " — المبنى";
+  }
+
+  /* ---------- الشغل الحقيقي ---------- */
+  function loadReal() {
+    if (!CFG.data || !CFG.data.enabled) {
+      state.real.status = "off";
+      state.version++;
+      return;
+    }
+    if (state.real.status !== "ok") state.real.status = "loading";
+    state.version++;
+    window.BuildingData.load(CFG.data).then(function (res) {
+      if (res.ok) {
+        state.real.status = "ok";
+        state.real.items = res.items;
+        state.real.error = "";
+      } else {
+        state.real.status = "error";
+        state.real.error = res.error;
+        state.real.items = [];
+      }
+      state.real.fetchedAt = res.fetchedAt;
+      state.real.url = res.url;
+      state.version++;
+    });
+  }
+
+  function sameDay(a, b) {
+    return a && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function timeLabel(when, raw) {
+    if (when) return when.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    return raw || "—";
+  }
+
+  function statusClass(st) {
+    var map = (CFG.data && CFG.data.statusMap) || {};
+    return map[st] || "wait";
+  }
+
+  function realRow(it) {
+    var bits = [it.channel, it.intent].filter(function (x) { return x; }).join(" · ");
+    var st = it.status || "—";
+    return '<li class="real-row">' +
+      '<span class="real-time">' + esc(timeLabel(it._when, it.time)) + '</span>' +
+      '<span class="real-main"><b>' + esc(it.request || "طلب") + '</b>' +
+        (bits ? '<span>' + esc(bits) + '</span>' : '') + '</span>' +
+      '<em class="st ' + statusClass(st) + '">' + esc(st) + '</em>' +
+      '</li>';
+  }
+
+  function renderReal() {
+    var d = CFG.data || {}, r = state.real;
+    el.realTitle.textContent = d.label || "الطلبات";
+    if (el.liveChip) {
+      var showChip = r.status === "ok" && r.items.length > 0;
+      el.liveChip.hidden = !showChip;
+      if (showChip) el.liveChipText.textContent = fmt(r.items.length) + " طلب حقيقي من الشيت";
+    }
+
+    if (r.status === "off") {
+      el.realStats.innerHTML = ""; el.realChannels.innerHTML = ""; el.realList.innerHTML = "";
+      el.realError.hidden = false;
+      el.realError.innerHTML = "<b>مفيش مصدر بيانات متوصل</b><span>فعّل data.source في config.js</span>";
+      el.realFoot.textContent = "المصدر متوقف في الإعداد";
+      return;
+    }
+
+    if (r.status === "error") {
+      el.realStats.innerHTML = ""; el.realChannels.innerHTML = ""; el.realList.innerHTML = "";
+      el.realError.hidden = false;
+      el.realError.innerHTML =
+        "<b>مش قادر أقرا الشيت</b>" +
+        "<span>" + esc(r.error) + "</span>" +
+        "<span class='hint'>الشيت لازم يكون متاح للقراءة باللينك: Share ← Anyone with the link ← Viewer. أو حطّ رابط CSV منشور في config.js.</span>";
+      el.realFoot.textContent = "آخر محاولة: " + timeOf(r.fetchedAt || new Date()) + " — مفيش بيانات وهمية بديلة";
+      return;
+    }
+
+    if (r.status === "loading" && !r.items.length) {
+      el.realError.hidden = true;
+      el.realStats.innerHTML = '<div class="real-loading">بيقرا الشيت…</div>';
+      el.realChannels.innerHTML = ""; el.realList.innerHTML = "";
+      el.realFoot.textContent = "بيحاول يقرا المصدر";
+      return;
+    }
+
+    el.realError.hidden = true;
+    var items = r.items, today = new Date();
+    var todayCount = items.filter(function (it) { return sameDay(it._when, today); }).length;
+    var last = items.length ? items[items.length - 1] : null;
+
+    el.realStats.innerHTML =
+      '<div class="stat"><b>' + fmt(items.length) + '</b><span>طلب في الشيت</span></div>' +
+      '<div class="stat"><b>' + fmt(todayCount) + '</b><span>النهارده</span></div>' +
+      '<div class="stat"><b class="small">' + esc(last ? timeLabel(last._when, last.time) : "—") + '</b><span>آخر طلب</span></div>';
+
+    var counts = {};
+    items.forEach(function (it) { var c = it.channel || "غير محدد"; counts[c] = (counts[c] || 0) + 1; });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 4);
+    var max = keys.length ? counts[keys[0]] : 1;
+    el.realChannels.innerHTML = keys.length ? keys.map(function (k) {
+      var pct = Math.round((counts[k] / max) * 100);
+      return '<div class="chan"><span class="chan-name">' + esc(k) + '</span>' +
+        '<span class="chan-bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="chan-n">' + fmt(counts[k]) + '</span></div>';
+    }).join("") : "";
+
+    el.realList.innerHTML = items.length
+      ? items.slice(-6).reverse().map(realRow).join("")
+      : '<li class="real-empty">الشيت اتقرأ — مفيش طلبات مسجلة لسه</li>';
+
+    el.realFoot.textContent = "آخر تحديث " + timeOf(r.fetchedAt || new Date()) + " · كل " + fmt(d.refreshSeconds || 60) + " ثانية";
   }
 
   var lastVersion = -1;
@@ -391,6 +518,7 @@
     el.statReq.textContent = fmt(state.approvals.length);
 
     renderBars();
+    renderReal();
 
     // قائمة التوظيف
     el.hiringList.innerHTML = state.roles.map(function (r) {
@@ -594,6 +722,18 @@
     clock();
     setInterval(clock, 1000);
     setInterval(renderUI, 250);
+    loadReal();
+    var every = Math.max(15, (CFG.data && CFG.data.refreshSeconds) || 60);
+    setInterval(loadReal, every * 1000);
+    if (el.realRetry) el.realRetry.addEventListener("click", function () { loadReal(); });
+    if (el.liveChip) el.liveChip.addEventListener("click", function () {
+      var card = document.getElementById("realCard");
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("flash");
+        setTimeout(function () { card.classList.remove("flash"); }, 900);
+      }
+    });
     logLine("المبنى اشتغل — التوظيف التلقائي بدأ", "info");
     window.addEventListener("resize", resize);
     if (window.ResizeObserver) {

@@ -261,4 +261,64 @@ button{font-family:inherit;cursor:pointer}
   .floor-panel{right:10px;top:10px;width:min(62%,240px)}
   .stage-hint{font-size:10px;bottom:8px}
   .toast{display:none}
+  .live-chip{top:10px;left:10px;font-size:10px;padding:5px 10px}
 }
+
+/* ---------- شغل حقيقي ---------- */
+.card-real{border-color:#d7e8dc;box-shadow:0 10px 30px rgba(20,60,40,.07)}
+.card-real .card-head h2{color:#12351f}
+.card-real.flash{box-shadow:0 0 0 3px rgba(31,157,85,.35),0 10px 30px rgba(20,60,40,.12)}
+.badge-live{font-size:10px;color:#137a43;background:#e7f7ee;border:1px solid #c9ecda;border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.badge-live i{width:6px;height:6px;border-radius:50%;background:#1f9d55;animation:pulse 1.6s infinite}
+.badge-sim{font-size:10px;color:#7b8290;background:#f4f5f8;border:1px dashed #d8dde5;border-radius:999px;padding:2px 8px;font-weight:600}
+.card-sim .card-head h2{color:#3d4148}
+
+.real-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.real-stats .stat{padding:8px 9px;border-radius:11px;background:#f7fbf8;border:1px solid #e6f1ea}
+.real-stats .stat b{font-size:17px}
+.real-stats .stat b.small{font-size:13px}
+.real-loading{grid-column:1/-1;font-size:11.5px;color:#5c7d6a;padding:10px 0}
+
+.real-channels{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.chan{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#4a5560}
+.chan-name{flex:0 0 62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chan-bar{flex:1;height:6px;border-radius:99px;background:#eef3f0;overflow:hidden}
+.chan-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5fd08c,#1f9d55);transition:width .4s}
+.chan-n{flex:0 0 auto;color:#6b7684;font-variant-numeric:tabular-nums}
+
+.real-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:152px;overflow:auto}
+.real-row{display:flex;align-items:center;gap:7px;background:#fbfdfc;border:1px solid #eaf2ed;border-radius:10px;padding:6px 8px}
+.real-time{font-size:10px;color:#8fa39a;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.real-main{display:flex;flex-direction:column;min-width:0;flex:1}
+.real-main b{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.real-main span{font-size:10px;color:#7b8290}
+.st{font-style:normal;font-size:9.5px;font-weight:700;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.st.ok{background:#e7f7ee;color:#137a43}
+.st.wait{background:#fff6e6;color:#8a5b00}
+.st.new{background:#eaf0ff;color:#2a4bb8}
+.st.bad{background:#fdecea;color:#b3261e}
+.real-empty{font-size:11.5px;color:#7b8290;padding:12px 4px;text-align:center}
+
+.data-error[hidden]{display:none}
+.data-error{display:flex;flex-direction:column;gap:4px;background:#fdf1f0;border:1px solid #f6d3d0;border-radius:12px;padding:11px 12px;font-size:11.5px;color:#8f2721}
+.data-error b{font-size:12px}
+.data-error span{line-height:1.5}
+.data-error .hint{color:#a2534d;font-size:10.5px}
+
+.real-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:10px;color:#8a929d}
+.btn-mini{border:1px solid #d9e4dd;background:#fff;color:#2f6b48;border-radius:8px;font-size:10.5px;font-weight:600;padding:4px 9px}
+.btn-mini:hover{background:#f2f9f5}
+
+/* شيب حي فوق المبنى */
+.live-chip{
+  position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.95);border:1px solid #cfe9da;border-radius:999px;
+  padding:6px 12px;font-size:11px;font-weight:700;color:#137a43;
+  box-shadow:0 8px 20px rgba(20,60,40,.10);cursor:pointer;
+}
+.live-chip[hidden]{display:none}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;animation:pulse 1.6s infinite}
+
+.phone-sim{font-size:9px;color:#8a929d;border:1px dashed #d8dde5;border-radius:999px;padding:1px 6px;font-weight:600}
+.phone-top{gap:6px}
+.phone-top>span:first-child{margin-inline-end:auto}
