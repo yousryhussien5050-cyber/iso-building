@@ -18,29 +18,26 @@ window.BUILDING_CONFIG = {
     enabled: true,
     label: "طلبات العملاء",
     source: {
-      // gviz = شيت جوجل مقروء باللينك (زي حورس). لو الشيت مش متاح للقراءة العامة
-      // هتظهر بلوك خطأ واضح، مفيش بيانات وهمية.
-      type: "gviz",
-      sheetId: "1ZpxSXUpCRYuiF4_IR76mBdfXgZm6CeXcat2fSa_0JM4",
-      sheetName: "الطلبات"
+      // التاب العام بس هو اللي منشور على الويب (مفيش اسم/موبايل/رسالة).
+      // الشيت الأصلي «الطلبات» لسه مقفول زي ما هو.
+      type: "csvUrl",
+      url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS2dtkqAhC094H8sIMlWIk3cc7PNDGTKhius9fYGT7XUkTwkh_csi142JC43AHHgrjpSYmIQ-fABbD7/pub?gid=1079408102&single=true&output=csv"
 
-      // بديل: أي رابط CSV منشور أو endpoint
-      // type: "csvUrl",
-      // url: "https://example.com/requests.csv"
+      // بديل: gviz (محتاج الشيت نفسه يكون متاح للقراءة باللينك)
+      // type: "gviz",
+      // sheetId: "1ZpxSXUpCRYuiF4_IR76mBdfXgZm6CeXcat2fSa_0JM4",
+      // sheetName: "الطلبات العامة"
     },
     refreshSeconds: 60,
 
     // أسماء الأعمدة في الشيت — لو العميل عنده أسماء تانية، غيّرها هنا
+    // أعمدة التاب العام: القناة، الطلب، النية، الحالة، الوقت
     columns: {
-      time: "التاريخ والوقت",
+      time: "الوقت",
       channel: "القناة",
-      name: "اسم العميل",
-      phone: "الموبايل",
-      message: "رسالة العميل",
       intent: "النية",
-      request: "الطلب / المنتج",
-      status: "الحالة",
-      confidence: "الثقة"
+      request: "الطلب",
+      status: "الحالة"
     },
 
     // الأعمدة اللي مش بتظهر على صفحة عامة (خصوصية العملاء)
