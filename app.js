@@ -159,7 +159,7 @@
         if (state.decks[i].rooms[j].dep === depId) return state.decks[i].name;
       }
     }
-    return "المبنى";
+    return "Your Office";
   }
 
   var approvalSeq = 0;
@@ -386,7 +386,7 @@
     var chip = document.querySelector(".chip-temp");
     if (chip) { chip.title = CFG.brand.note; }
     if (el.brandNote) { el.brandNote.textContent = CFG.brand.note; }
-    document.title = CFG.brand.name + " — المبنى";
+    document.title = CFG.brand.name;
   }
 
   /* ---------- الشغل الحقيقي ---------- */
@@ -734,7 +734,7 @@
         setTimeout(function () { card.classList.remove("flash"); }, 900);
       }
     });
-    logLine("المبنى اشتغل — التوظيف التلقائي بدأ", "info");
+    logLine(CFG.brand.name + " اشتغل — التوظيف التلقائي بدأ", "info");
     window.addEventListener("resize", resize);
     if (window.ResizeObserver) {
       var host = document.querySelector(".stage");

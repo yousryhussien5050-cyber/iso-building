@@ -464,7 +464,11 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       var fs = Math.max(9, h * 0.44);
-      ctx.font = "700 " + fs + "px 'IBM Plex Sans Arabic', system-ui, sans-serif";
+      var fontOf = function (px) { return "700 " + px + "px 'IBM Plex Sans Arabic', system-ui, sans-serif"; };
+      ctx.font = fontOf(fs);
+      // الاسم اللاتيني أطول من العربي — نصغّر الخط لحد ما يدخل جوه اللوحة
+      var maxW = w * 0.86, tw = ctx.measureText(prop.text).width;
+      if (tw > maxW) { fs = Math.max(7, fs * maxW / tw); ctx.font = fontOf(fs); }
       ctx.fillText(prop.text, base.x, base.y - h * 0.52);
     }
   }
