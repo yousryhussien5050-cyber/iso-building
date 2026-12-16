@@ -34,3 +34,9 @@
 
 ## عميل جديد
 غيّر في `config.js` وبس: `brand` (الاسم والوصف) + `data.source` (شيت العميل) + `departments` + `approvalPool`.
+
+## التثبيت كتطبيق (PWA)
+- `manifest.json` — الاسم، الأيقونات، standalone، ألوان البراند (فحمي `#14151a` + أحمر).
+- `icons/` — ١٩٢، ٥١٢، ٥١٢ maskable، وapple-touch ١٨٠.
+- `sw.js` — service worker بيخلي التثبيت متاح وبيكاش هيكل الصفحة والأيقونات فقط (بيانات الشيت دايمًا لايف).
+- الاسم بيتغيّر في مكانين: `config.js` (الواجهة) و`manifest.json` (التطبيق المثبّت).

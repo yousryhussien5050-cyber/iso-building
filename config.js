@@ -6,6 +6,8 @@ window.BUILDING_CONFIG = {
 
   /* ---------- ١) البراند ---------- */
   brand: {
+    // ملاحظة: اسم التطبيق اللي بيتثبت على الشاشة الرئيسية موجود كمان في
+    // manifest.json (name و short_name) — غيّر الاتنين مع بعض.
     name: "مبنى بلا اسم",
     isPlaceholder: true,
     note: "اسم مؤقت — غيّره من config.js",
