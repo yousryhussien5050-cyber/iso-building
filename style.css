@@ -251,9 +251,13 @@ button{font-family:inherit;cursor:pointer}
   .main{
     display:flex;flex-direction:column;height:auto;padding:10px;gap:10px;
   }
-  .stage{order:-1;height:62vh;min-height:380px}
+  .stage{order:-1;height:58vh;min-height:340px}
   .panels{overflow:visible}
-  .phone{width:min(64%,226px);left:10px;bottom:44px}
+  .phone{width:calc(100% - 24px);left:12px;right:12px;bottom:12px;border-radius:18px;border-width:2px}
+  .phone.empty{display:none}
+  .pill.ghost{display:none}
+  .top-mid{gap:6px}
+  .top-actions .btn-ghost{padding:6px 10px;font-size:11px}
   .floor-panel{right:10px;top:10px;width:min(62%,240px)}
   .stage-hint{font-size:10px;bottom:8px}
   .toast{display:none}

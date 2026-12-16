@@ -440,6 +440,7 @@
 
   function renderPhone() {
     el.phoneCount.textContent = fmt(state.approvals.length);
+    if (el.phoneCard) el.phoneCard.classList.toggle("empty", state.approvals.length === 0);
     if (!state.approvals.length) {
       el.phoneBody.innerHTML = '<div class="phone-empty">مفيش طلبات معلقة دلوقتي</div>';
       return;
@@ -556,7 +557,7 @@
       dep.staff += 1;
       dep.tasks += 1;
       state.tasks += 2;
-      logLine("تمت الموافقة على «" + a.title + "» — " + dep.label + " بقى " + dep.staff + " وكيل", "ok");
+      logLine("تمت الموافقة على «" + a.title + "» — " + dep.label + " بقى " + fmt(dep.staff) + " وكيل", "ok");
     } else {
       logLine("تم رفض «" + a.title + "»", "no");
     }
@@ -595,6 +596,11 @@
     setInterval(renderUI, 250);
     logLine("المبنى اشتغل — التوظيف التلقائي بدأ", "info");
     window.addEventListener("resize", resize);
+    if (window.ResizeObserver) {
+      var host = document.querySelector(".stage");
+      if (host) new ResizeObserver(function () { resize(); }).observe(host);
+    }
+    setTimeout(resize, 400);
     frame(performance.now());
     requestAnimationFrame(function (t) { last = t; frame(t); });
   }
