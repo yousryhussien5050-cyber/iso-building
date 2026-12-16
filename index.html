@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>المبنى</title>
+<meta name="theme-color" content="#f4f5f7" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314151a'/%3E%3Cpath d='M8 22V12l8-4 8 4v10' fill='none' stroke='%23e5342b' stroke-width='2'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="22" height="22"><path d="M6 24V11l10-5 10 5v13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 15h20M11 15v9M21 15v9" stroke="#ff8a84" stroke-width="1.4"/></svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-line">
+        <h1 id="brandName">المبنى</h1>
+        <span class="chip-temp">اسم مؤقت</span>
+      </div>
+      <p id="brandTag">شركة كاملة شغالة لوحدها</p>
+    </div>
+  </div>
+
+  <div class="top-mid">
+    <span class="pill live"><i></i>LIVE</span>
+    <span class="pill dark">شغالين ٢٤/٧</span>
+    <span class="pill ghost" id="liveClock">--:--:--</span>
+  </div>
+
+  <div class="top-actions">
+    <button class="btn-ghost on" id="rotateBtn">دوران تلقائي</button>
+    <button class="btn-ghost" id="speedBtn">سرعة ١×</button>
+    <button class="btn-ghost" id="resetBtn">إعادة الضبط</button>
+  </div>
+</header>
+
+<main class="main">
+
+  <aside class="panels">
+
+    <section class="card">
+      <div class="card-head">
+        <h2>التوظيف التلقائي</h2>
+        <span class="badge-soft">AI</span>
+      </div>
+      <ul class="hire-list" id="hiringList"></ul>
+      <div class="progress"><i id="hireProgress" style="width:0%"></i></div>
+      <p class="muted" id="hireNow">—</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>لوحة اللايف</h2>
+        <span class="badge-live"><i></i>بيتحدّث</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statStaff">0</b><span>وكيل شغال</span></div>
+        <div class="stat"><b id="statRoles">0</b><span>أدوار متوظفة</span></div>
+        <div class="stat"><b id="statTasks">0</b><span>مهمة منفذة</span></div>
+        <div class="stat"><b id="statReq">0</b><span>طلب معلّق</span></div>
+      </div>
+      <div class="bars" id="deptBars"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>شجرة التنظيم</h2>
+        <span class="badge-soft">مين تابع لمين</span>
+      </div>
+      <div class="org" id="orgChart"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>سجل النشاط</h2></div>
+      <ul class="log-list" id="logList"></ul>
+    </section>
+
+  </aside>
+
+  <section class="stage">
+    <canvas id="scene"></canvas>
+
+    <div class="deck-labels" id="deckLabels"></div>
+
+    <div class="stage-hint">اسحب لتدوير المبنى · دوس على أي دور تدخله</div>
+
+    <div class="floor-panel" id="floorPanel">
+      <div class="floor-head">
+        <h3 id="floorTitle">الدور</h3>
+      </div>
+      <div class="floor-body" id="floorBody"></div>
+    </div>
+
+    <div class="phone" id="phoneCard">
+      <div class="phone-top">
+        <span>طلبات موافقة</span>
+        <span class="phone-badge" id="phoneCount">0</span>
+      </div>
+      <div class="phone-body" id="phoneBody"></div>
+    </div>
+
+    <div class="toast" id="toast">
+      <span class="toast-dot"></span>
+      <div class="toast-body" id="toastBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="config.js"></script>
+<script src="iso.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
